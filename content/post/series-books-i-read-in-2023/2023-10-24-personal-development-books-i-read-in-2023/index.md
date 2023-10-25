@@ -4,8 +4,7 @@ summary: "Explore a curated list of productivity books I've read this year,
 covering a range of topics from boosting productivity and unlocking creativity 
 personal growth, spiritual insights and life-changing perspectives."
 categories: ["musings"]
-tags: ["books"]
-authors:
+tags: ["books", "personal-development"]
 series: books-i-read-in-2023
 authors:
  - admin
@@ -14,44 +13,17 @@ date: 2023-10-24T12:01:32+02:00
 draft: true
 gallery_item:
   - album: "reading-list-2023"
-    image: "4hww.jpg"
-    caption: "The Four Hour Work Week"
-  - album: "reading-list-2023"
-    image: "artist.jpg"
-    caption: "The Artist's way"
-  - album: "reading-list-2023"
     image: "cheese.jpg"
     caption: "Who Moved My Cheese"
   - album: "reading-list-2023"
     image: "daring.jpeg"
     caption: "Daring Greatly"
   - album: "reading-list-2023"
-    image: "effortless.jpeg"
-    caption: "Effortless Mastery"
-  - album: "reading-list-2023"
-    image: "essentialism.jpg"
-    caption: "Essentialism"
-  - album: "reading-list-2023"
-    image: "hurt.jpeg"
-    caption: "Can't Hurt Me"
-  - album: "reading-list-2023"
     image: "needs.jpg"
     caption: "Experiencing Needs as a Gift"
   - album: "reading-list-2023"
-    image: "not-crazy.jpeg"
-    caption: "It Doesn't Have to Be Crazy at Work"
-  - album: "reading-list-2023"
-    image: "nothin.jpeg"
-    caption: "How to Do Nothing"
-  - album: "reading-list-2023"
-    image: "rework.png"
-    caption: "Rework"
-  - album: "reading-list-2023"
     image: "surrender.jpeg"
     caption: "Surrender Experiment"
-  - album: "reading-list-2023"
-    image: "thinking-big.jpg"
-    caption: "The Magic of Thinking Big"
   - album: "reading-list-2023"
     image: "untethered.jpg"
     caption: "Untethered Soul"
