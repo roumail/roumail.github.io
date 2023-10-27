@@ -45,7 +45,7 @@ sections:
         formspree:
           id: xpzeelgp
           captcha: true
-          captcha_key: removed
+          captcha_key: "removed"
   #       netlify:
   #         # Enable CAPTCHA challenge to reduce spam?
   #         captcha: false
