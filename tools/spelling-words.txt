@@ -11,6 +11,7 @@ Drumeo
 drumset
 DTX
 effort's
+else's
 entrypoint
 Essentialism
 Evernote
@@ -19,6 +20,7 @@ Forte's
 geckodriver
 Greb's
 guitaring
+headspace
 hihat
 Hussain
 immoweb
@@ -27,6 +29,8 @@ iteratively
 Kleppmann
 learnings
 LinkedIn
+lockdown
+lockdowns
 McKeown
 MCMC
 ORM
@@ -36,6 +40,7 @@ PAB
 Parametrization
 pre
 Pydantic
+reframing
 Rohail
 scraper's
 SEO
@@ -54,5 +59,6 @@ Trello
 Typer
 UCB
 underfitting
+Untethered
 Wiecki
 Zakir
