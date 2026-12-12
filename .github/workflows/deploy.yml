@@ -79,11 +79,6 @@ jobs:
           rsync -a site/ _site/
           printf '{"version":"%s","commit":"%s"}\n' "$TAG" "$SHA" > _site/version.json
 
-      - name: Add the latest general CV
-        run: |
-          mkdir -p _site/uploads
-          curl -fsSL -o _site/uploads/resume.pdf https://github.com/roumail/markdown-cv/releases/latest/download/resume.pdf
-
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

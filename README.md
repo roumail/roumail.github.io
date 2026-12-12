@@ -71,11 +71,7 @@ match the release, the previous release is restored.
 
 ## CV
 
-`/uploads/resume.pdf` is a copy of the PDF in the latest release of
-[markdown-cv](https://github.com/roumail/markdown-cv/releases/latest). A new CV
-goes live with the next release here. To publish one without other changes,
-deploy the current release again:
-
-```bash
-gh workflow run deploy.yml -f tag=v1.0.0
-```
+The CV is at `/markdown-cv/resume.pdf`, served by
+[markdown-cv](https://github.com/roumail/markdown-cv) and updated with
+[`cv publish`](https://github.com/roumail/resume). `/uploads/resume.pdf`, its old
+address, forwards there.

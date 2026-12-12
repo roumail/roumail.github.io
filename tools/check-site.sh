@@ -27,8 +27,8 @@ while IFS= read -r page; do
   while IFS= read -r link; do
     case "$link" in
       http://*|https://*) continue ;;
-      # Added by deploy.yml: the CV never enters this repo.
-      /uploads/resume.pdf) continue ;;
+      # Served by the markdown-cv repository.
+      /markdown-cv/*) continue ;;
     esac
     path="${link%%#*}"
     case "$path" in
