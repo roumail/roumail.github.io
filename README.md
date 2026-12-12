@@ -1,15 +1,40 @@
 # Website
 
 The source of https://www.rohailtaimour.com: plain HTML and one stylesheet, in
-`site/`. There is nothing to build.
+`site/`. New posts are written in Markdown, in `posts/`, and a script makes
+their pages. The pages are committed, so a deploy builds nothing.
 
 ## Write a post
 
-1. Copy the folder of an existing post in `site/`. Its name is the post's
-   address: `site/my-post/index.html` is served at `/my-post/`.
-2. Change the title (in `<title>` and `<h1>`), the description, the date and
-   the text. Images go in the same folder.
-3. Add the post to the top of the list in `site/index.html`.
+1. Write `posts/my-post.md`. Its name is the post's address, `/my-post/`:
+
+   ```markdown
+   ---
+   title: "My post: quotes are needed if there's a colon"
+   date: 2026-12-31
+   description: One sentence for search results and link previews.
+   ---
+
+   The text, with **bold** and [links](https://example.com).
+
+   ## A heading
+
+   ![What the photo shows](photo.jpg "An optional caption")
+   ```
+
+2. Put its images in `site/my-post/`.
+3. Make the page and add it to the homepage list (needs pandoc):
+
+   ```bash
+   tools/build-posts.py
+   ```
+
+Run the script again after each edit, and commit the Markdown and the page
+together. Edit the Markdown, not the page: the next run overwrites the page.
+
+The posts from before 2026-12 have no Markdown file. Edit their HTML in `site/`.
+A change to the header or footer goes in `tools/post-template.html` and in those
+pages.
 
 To see it, serve `site/` with any web server, for example
 `python3 -m http.server --directory site`, and open http://localhost:8000.
