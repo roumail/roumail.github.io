@@ -44,6 +44,7 @@ jobs:
     outputs:
       sha: ${{ steps.target.outputs.sha }}
       tag: ${{ steps.target.outputs.tag }}
+      cv: ${{ steps.cv.outputs.sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,31 +80,47 @@ jobs:
           rsync -a site/ _site/
           printf '{"version":"%s","commit":"%s"}\n' "$TAG" "$SHA" > _site/version.json
 
-      - name: Add the latest general CV
+      - id: cv
+        name: Add the latest general CV
         run: |
           mkdir -p _site/uploads
           curl -fsSL -o _site/uploads/resume.pdf https://github.com/roumail/markdown-cv/releases/latest/download/resume.pdf
+          echo "sha256=$(shasum -a 256 _site/uploads/resume.pdf | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - id: upload
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
 
-      # deploy-pages looks the upload up once; GitHub can take a while to list it.
-      - name: Wait until GitHub lists the uploaded site
+      # Not actions/deploy-pages: it names each deployment after the commit, and
+      # Pages keeps the old files when that commit was deployed before, as for a
+      # new CV or a rollback (actions/deploy-pages#383).
+      - id: deployment
+        name: Deploy to GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
         run: |
-          for i in $(seq 0 24); do
-            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.total_count' 2>/dev/null || echo 0)
-            if [ "${n:-0}" -gt 0 ]; then echo "listed after $((i * 5)) s"; exit 0; fi
+          version=$(printf '%s' "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT" | sha1sum | cut -d' ' -f1)
+          oidc_token=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -er .value)
+          echo "::add-mask::$oidc_token"
+          api="repos/$GITHUB_REPOSITORY/pages/deployments"
+          created=$(jq -n --argjson artifact "$ARTIFACT_ID" --arg version "$version" --arg token "$oidc_token" \
+            '{artifact_id: $artifact, pages_build_version: $version, oidc_token: $token}' | gh api "$api" --input -)
+          echo "page_url=$(jq -r .page_url <<<"$created")" >> "$GITHUB_OUTPUT"
+          id=$(jq -r '.id // (.status_url | split("/") | last)' <<<"$created")
+          for i in $(seq 1 60); do
             sleep 5
+            status=$(gh api "$api/$id" --jq .status || echo unknown)
+            echo "$status"
+            case "$status" in
+              succeed) exit 0 ;;
+              deployment_failed|deployment_content_failed|deployment_cancelled|deployment_lost) break ;;
+            esac
           done
-          echo "::error::GitHub didn't list the uploaded site within 2 minutes"; exit 1
-
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+          echo "::error::GitHub Pages didn't deploy the site: $status"; exit 1
 
   # After deploy: the public URL serves exactly this commit, file for file.
   verify-files:
@@ -141,6 +158,17 @@ jobs:
           done < <(git ls-tree -r -z --name-only "$SHA" -- site)
           [ $fail -eq 0 ] && echo "all published files match $SHA"
           exit $fail
+
+      - name: The live CV is the deployed one
+        env:
+          CV: ${{ needs.deploy.outputs.cv }}
+        run: |
+          for i in $(seq 1 30); do
+            got=$(curl -fsS -H 'Cache-Control: no-cache' "${LIVE_URL}uploads/resume.pdf?t=$(date +%s)" | shasum -a 256 | cut -d' ' -f1)
+            [ "$got" = "$CV" ] && { echo "live: $got"; exit 0; }
+            echo "waiting for $CV (live: $got)"; sleep 10
+          done
+          echo "::error::the live site never served the deployed CV"; exit 1
 
   # A failed live check rolls the site back to the last commit that deployed
   # and verified successfully. Never chains: a rollback doesn't roll back.
