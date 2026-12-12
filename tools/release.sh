@@ -5,7 +5,7 @@
 # login — no workflow creates tags.
 #
 #   tools/release.sh minor              # 1.2.3 -> 1.3.0  (new post)
-#   tools/release.sh patch              # 1.2.3 -> 1.2.4  (fixes, or a new CV)
+#   tools/release.sh patch              # 1.2.3 -> 1.2.4  (fixes only)
 #   tools/release.sh major              # 1.2.3 -> 2.0.0  (redesign)
 #   tools/release.sh 1.0.0              # explicit version (the first release)
 #   tools/release.sh minor --dry-run    # show what would happen

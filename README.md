@@ -1,95 +1,58 @@
 # Website
 
-The `website` python package, provides cli commands to help write blog entries
-for my website on https://www.rohailtaimour.com
+The source of https://www.rohailtaimour.com: plain HTML and one stylesheet, in
+`site/`. There is nothing to build.
 
-This repository also contains the content of the website and static assets
-needed to render it on github pages using hugo.
+## Write a post
 
-## Dependencies
+1. Copy the folder of an existing post in `site/`. Its name is the post's
+   address: `site/my-post/index.html` is served at `/my-post/`.
+2. Change the title (in `<title>` and `<h1>`), the description, the date and
+   the text. Images go in the same folder.
+3. Add the post to the top of the list in `site/index.html`.
 
-- [Hugo](https://github.com/gohugoio/hugo/releases/download/v0.111.3/hugo_extended_0.111.3_linux-amd64.tar.gz)
-- For jupyter notebooks like blog post entries I use
-  [Quarto](https://github.com/quarto-dev/quarto-cli/releases/download/v1.3.450/quarto-1.3.450-macos.tar.gz)
-- Python 3.10
-- uv for installing dependencies, virtual environment
+To see it, serve `site/` with any web server, for example
+`python3 -m http.server --directory site`, and open http://localhost:8000.
 
-## Directory structure
-
-## Overview of WIP blog posts
-
-## Quarto
-
-One of my favourite ways to explore ideas is via jupyter notebooks and
-[`quarto`](https://quarto.org/docs/websites/) provides that interface by
-allowing you to add a code execution environment that helps keep text and code
-in sync.
-
-The `_quarto.yaml` file in the project root (shown below) allows the use of
-rendering `*.qmd` files into regular markdown files.
-
-```yaml
-project:
-  type: hugo
-  render:
-    - "*.qmd"
-    - "!themes/"
-
-format:
-  hugo-md:
-    code-fold: true
-    code-summary: "Show the code"
-    code-overflow: wrap
-    code-tools: true
-    code-block-bg: true
-    code-block-border-left: "#31BAE9"
-    code-copy: hover
-    code-line-numbers: true
-    # highlight-style:
-    #   light: arrow
-    #   dark: arrow-dark
-
-execute:
-  warning: false
-  freeze: true
-  enabled: false
-```
-
-Rendering `qmd` files to regular markdown files is done by `quarto render`. That
-would render the contents of the website in the current directory. The extra
-front matter you need to declare may have the following contents:
-
-```yaml
-# regular front matter ...
-toc: true
-format: hugo-md
-jupyter:
-  kernel: "scraper-series"
-execute:
-  enabled: true
-  freeze: false
-```
-
-## Quick start
-
-1. Install the website package and its development dependencies, follow these
-   steps:
-   ```bash
-   uv pip install -e ".[dev]"
-   ```
-2. `website --help` should list the relevant output
+## Check it
 
 ```bash
-│ list-draft-posts   Concatenate all draft posts into a single markdown file.
-│ new-post           Create a new post with a given title under a specified category.
+tools/check-site.sh        # links, anchors and images resolve; no phone number
+tools/check-spelling.sh    # needs aspell; names go in tools/spelling-words.txt
 ```
 
-## Bumping package version and updating changelog
+Turn on the commit hook once per clone. It stops credentials and personal data
+from being committed:
 
-Using the script `release.py`, `bump2version` and the github action
-`.github/workflows/release-package.yaml` I'm automating my package release
-process.
+```bash
+git config core.hooksPath tools/hooks
+```
 
-Each new release has a section in the `CHANGELOG.md` under the `[Unreleased]`
-section for keeping track of changes made to the python package since the last
-release.
+Photos can carry the place they were taken, which no check looks for. Remove it
+first with
+`exiftool -all= --icc_profile:all -tagsfromfile @ -Orientation photo.jpg` (it
+keeps the photo upright and its colours right).
+
+## Release
+
+Merging to `main` publishes nothing. A release does:
+
+```bash
+tools/release.sh minor     # or patch, major; add --dry-run to only look
+```
+
+It needs an up-to-date `main` that has passed CI. If the live site doesn't
+match the release, the previous release is restored.
+
+## CV
+
+`/uploads/resume.pdf` is the latest `general-v*` release of the private
+`cv-data` repository. A new CV goes live with the next release here. To publish
+one without other changes, deploy the current release again:
+
+```bash
+gh workflow run deploy.yml -f tag=v1.0.0
+```
+
+The deploy reads `cv-data` with the `CV_DATA_TOKEN` secret of the
+`github-pages` environment.
