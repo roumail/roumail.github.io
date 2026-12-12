@@ -14,7 +14,6 @@ report() { echo "  ✗ $1"; problems=$((problems + 1)); }
 for page in \
   index.html \
   contact/index.html \
-  a-scraper-that-scales-part-i/index.html \
   analysis-paralysis/index.html \
   personal-values-part-i/index.html \
   personal-values-part-ii/index.html \
