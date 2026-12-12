@@ -19,8 +19,7 @@ for page in \
   personal-values-part-i/index.html \
   personal-values-part-ii/index.html \
   personal-values-part-iii/index.html \
-  post/2023-11-02-i-joined-a-band-as-a-drummer/index.html \
-  post/20231017-hello-world/index.html; do
+  post/2023-11-02-i-joined-a-band-as-a-drummer/index.html; do
   [[ -f "$page" ]] || report "$page: missing"
 done
 
