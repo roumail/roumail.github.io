@@ -32,6 +32,12 @@ jobs:
       - name: Pages, links and images
         run: tools/check-site.sh
 
+      - name: Spelling
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy aspell aspell-en
+          tools/check-spelling.sh
+
   # No credentials or personal data in a PR's changes.
   repo-hygiene:
     if: github.event_name == 'pull_request'
