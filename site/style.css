@@ -6,7 +6,6 @@
   --line: light-dark(#ddd8e6, #3a3149);
   --brass: light-dark(#f7c51e, #3b2d59);
   --on-brass: light-dark(#1b1428, #fff);
-  --rest: light-dark(#d9a800, #57457d);
   --accent: light-dark(#c5280c, #ff8a6b);
 }
 
@@ -60,18 +59,6 @@ nav { display: flex; gap: 20px; }
 .intro img { width: clamp(96px, 26vw, 190px); height: auto; border-radius: 50%; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 1rem; font-weight: 700; }
 .links a { color: inherit; padding-block: 6px; }
-
-.groove {
-  display: grid;
-  gap: clamp(6px, 1.4vw, 14px);
-  padding: 8px max(20px, 50vw - 22rem) 36px;
-  background: var(--brass);
-}
-.groove div { display: grid; grid-template-columns: repeat(16, 1fr); align-items: center; justify-items: center; }
-.groove i { width: 5px; height: 5px; border-radius: 50%; background: var(--rest); }
-.groove b { width: min(70%, 26px); aspect-ratio: 1; border-radius: 50%; background: var(--on-brass); }
-.groove .hi-hat b { background: none; border: 3px solid var(--on-brass); }
-.groove .snare b { background: var(--accent); }
 
 main { padding-block: 40px 80px; }
 main > h2:first-child { margin-top: 0; }
