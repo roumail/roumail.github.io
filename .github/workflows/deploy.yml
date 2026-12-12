@@ -79,18 +79,10 @@ jobs:
           rsync -a site/ _site/
           printf '{"version":"%s","commit":"%s"}\n' "$TAG" "$SHA" > _site/version.json
 
-      # cv-data is private and also holds custom-v* releases for single
-      # applications; only the general CV is public.
       - name: Add the latest general CV
-        env:
-          GH_TOKEN: ${{ secrets.CV_DATA_TOKEN }}
         run: |
-          cv=$(gh release list --repo roumail/cv-data --exclude-drafts --limit 100 --json tagName \
-            --jq '.[].tagName | select(startswith("general-v"))' | sort -V | tail -1)
-          [ -n "$cv" ] || { echo "::error::no general-v* release in cv-data"; exit 1; }
           mkdir -p _site/uploads
-          gh release download "$cv" --repo roumail/cv-data --pattern 'resume-general-v*.pdf' --output _site/uploads/resume.pdf
-          echo "CV: $cv"
+          curl -fsSL -o _site/uploads/resume.pdf https://github.com/roumail/markdown-cv/releases/latest/download/resume.pdf
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 

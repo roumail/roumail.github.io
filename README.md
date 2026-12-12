@@ -46,13 +46,11 @@ match the release, the previous release is restored.
 
 ## CV
 
-`/uploads/resume.pdf` is the latest `general-v*` release of the private
-`cv-data` repository. A new CV goes live with the next release here. To publish
-one without other changes, deploy the current release again:
+`/uploads/resume.pdf` is a copy of the PDF in the latest release of
+[markdown-cv](https://github.com/roumail/markdown-cv/releases/latest). A new CV
+goes live with the next release here. To publish one without other changes,
+deploy the current release again:
 
 ```bash
 gh workflow run deploy.yml -f tag=v1.0.0
 ```
-
-The deploy reads `cv-data` with the `CV_DATA_TOKEN` secret of the
-`github-pages` environment.
