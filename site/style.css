@@ -46,6 +46,22 @@ header {
 header a { color: var(--on-brass); text-decoration: none; padding-block: 8px; }
 header a:hover { text-decoration: underline; }
 nav { display: flex; gap: 20px; }
+.menu { position: relative; padding-block: 8px; margin-block: -8px; align-self: center; color: var(--on-brass); }
+.menu summary { cursor: pointer; }
+.menu summary:hover { text-decoration: underline; }
+.menu div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  padding: 4px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.menu div a { color: var(--ink); }
 
 .intro {
   display: flex;
