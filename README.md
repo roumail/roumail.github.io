@@ -71,7 +71,8 @@ match the release, the previous release is restored.
 
 ## CV
 
-The CV is at `/markdown-cv/resume.pdf`, served by
+The CV is at https://cv.rohailtaimour.com, and its PDF at
+https://cv.rohailtaimour.com/resume.pdf. Both are served by
 [markdown-cv](https://github.com/roumail/markdown-cv) and updated with
-[`cv publish`](https://github.com/roumail/resume). `/uploads/resume.pdf`, its old
-address, forwards there.
+[`cv publish`](https://github.com/roumail/resume). `/uploads/resume.pdf`, an
+old address of the PDF, forwards there.
